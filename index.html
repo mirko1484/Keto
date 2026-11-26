@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a2f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Keto Blocchi & Frasca</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #f4f6f4;
+      --card: #ffffff;
+      --primary: #1e3a2f;
+      --accent: #3b7a57;
+      --wine: #7b1e3a;
+      --text: #1c2420;
+      --muted: #627069;
+      --border: #dce3de;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header { background: var(--primary); color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    header h1 { margin: 0; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
+    .date-bar { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+    .date-bar input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 0.95rem; }
+    .btn-save { background: #e8b948; color: #1c2420; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    .tabs { display: flex; background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 88px; z-index: 9; }
+    .tab { flex: 1; padding: 12px 6px; text-align: center; font-weight: 600; font-size: 0.88rem; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; }
+    .tab.active { color: var(--primary); border-bottom-color: var(--accent); }
+    .container { max-width: 640px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 14px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card h2 { margin: 0 0 10px 0; font-size: 1rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .stat { background: var(--bg); padding: 10px 4px; border-radius: 10px; }
+    .stat .val { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .stat .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .stat.warn .val { color: #b91c1c; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin: 8px 0 4px; }
+    select, input[type="number"], input[type="text"] { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.95rem; background: #fff; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .wine-box { display: flex; justify-content: space-between; align-items: center; background: #fdf4f6; border: 1px solid #f2d5de; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; }
+    .wine-title { font-weight: 700; color: var(--wine); font-size: 0.92rem; }
+    .wine-sub { font-size: 0.78rem; color: var(--muted); }
+    .counter { display: flex; align-items: center; gap: 10px; }
+    .counter button { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--wine); color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+    .counter span { font-size: 1.15rem; font-weight: 800; min-width: 24px; text-align: center; }
+    .btn-add { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px; }
+    .extra-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .extra-item:last-child { border-bottom: none; }
+    .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 6px; padding: 4px 8px; font-weight: 700; cursor: pointer; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+    .check-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+    .history-card { border-left: 4px solid var(--accent); }
+    .badge { display: inline-block; background: #e6f0ec; color: var(--primary); font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1c2420; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 0.9rem; opacity: 0; transition: opacity 0.25s; pointer-events: none; z-index: 99; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <span>🥑 Keto Blocchi & Frasca</span>
+      <span id="target-badge" style="font-size:0.78rem; background:rgba(255,255,255,0.18); padding:4px 8px; border-radius:8px;">Target 1350-1500 kcal</span>
+    </h1>
+    <div class="date-bar">
+      <input type="date" id="currentDate" />
+      <button class="btn-save" onclick="saveDay(true)">💾 Salva giornata</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('oggi', this)">Oggi</div>
+    <div class="tab" onclick="switchTab('extra', this)">Extra & Frasca</div>
+    <div class="tab" onclick="switchTab('storico', this)">Storico</div>
+  </div>
+
+  <div class="container">
+    <!-- RIEPILOGO SEMPRE VISIBILE -->
+    <div class="card">
+      <div class="summary-grid">
+        <div class="stat" id="stat-kcal"><div class="val" id="tot-kcal">0</div><div class="lbl">kcal / 1500</div></div>
+        <div class="stat"><div class="val" id="tot-pro">0g</div><div class="lbl">Proteine</div></div>
+        <div class="stat"><div class="val" id="tot-fat">0g</div><div class="lbl">Grassi</div></div>
+        <div class="stat"><div class="val" id="tot-carb">0g</div><div class="lbl">Carboidrati</div></div>
+      </div>
+    </div>
+
+    <!-- TAB OGGI -->
+    <div id="tab-oggi">
+      <div class="card">
+        <h2>☀️ Colazione & Spuntini Fissi</h2>
+        <div class="check-row">
+          <input type="checkbox" id="chk-eggs" onchange="recalc()" />
+          <label for="chk-eggs" style="margin:0; color:var(--text);">2 Uova sode (metà mattina — 155 kcal, 13g P, 11g G)</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="chk-almonds" onchange="recalc()" />
+          <label for="chk-almonds" style="margin:0; color:var(--text);">25 Mandorle (pomeriggio — 170 kcal, 6g P, 15g G, 2g C)</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="chk-lecithin" onchange="recalc()" />
+          <label for="chk-lecithin" style="margin:0; color:var(--text);">1 cucchiaino Lecitina di soia (35 kcal, 4g G)</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🍽️ Pranzo</h2>
+        <label>Piatto principale (9 opzioni pronte)</label>
+        <select id="lunch-meal" onchange="recalc()"></select>
+        <label>Verdura libera / intercambiabile</label>
+        <select id="lunch-veg" onchange="recalc()"></select>
+      </div>
+
+      <div class="card">
+        <h2>🌙 Cena</h2>
+        <label>Piatto principale (9 opzioni pronte)</label>
+        <select id="dinner-meal" onchange="recalc()"></select>
+        <label>Verdura libera / intercambiabile</label>
+        <select id="dinner-veg" onchange="recalc()"></select>
+      </div>
+    </div>
+
+    <!-- TAB EXTRA & FRASCA -->
+    <div id="tab-extra" style="display:none;">
+      <div class="card">
+        <h2>🍷 Vino Rosso (senza limiti)</h2>
+        <div class="wine-box">
+          <div>
+            <div class="wine-title">Calici standard (125 ml)</div>
+            <div class="wine-sub">~105 kcal · 0.3g carbo ciascuno</div>
+          </div>
+          <div class="counter">
+            <button onclick="changeWine('calici', -1)">−</button>
+            <span id="wine-calici">0</span>
+            <button onclick="changeWine('calici', 1)">+</button>
+          </div>
+        </div>
+        <div class="wine-box">
+          <div>
+            <div class="wine-title">Tagli da frasca (90 ml)</div>
+            <div class="wine-sub">~75 kcal · 0.2g carbo ciascuno</div>
+          </div>
+          <div class="counter">
+            <button onclick="changeWine('tagli', -1)">−</button>
+            <span id="wine-tagli">0</span>
+            <button onclick="changeWine('tagli', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚖️ Extra & Spizzichi a Peso (in grammi)</h2>
+        <label>Alimento rapido (valori per 100g)</label>
+        <select id="extra-preset" onchange="fillPreset()"></select>
+        <div class="row">
+          <div>
+            <label>Nome alimento</label>
+            <input type="text" id="extra-name" placeholder="Es. Grana Padano" />
+          </div>
+          <div style="max-width:110px;">
+            <label>Grammi (g)</label>
+            <input type="number" id="extra-grams" value="50" min="1" />
+          </div>
+        </div>
+        <button class="btn-add" onclick="addExtra()">+ Aggiungi al totale di oggi</button>
+        <div id="extra-list" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB STORICO -->
+    <div id="tab-storico" style="display:none;">
+      <div class="card">
+        <h2>📅 Diario Giornate Salvate</h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">Tocca una giornata per ricaricarla e modificarla.</p>
+        <div id="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Giornata salvata!</div>
+
+  <script>
+    const MEALS = [
+      { id: "none", name: "— Nessun piatto / Solo spizzichi —", kcal: 0, pro: 0, fat: 0, carb: 0 },
+      { id: "salmone150", name: "Salmone affumicato (150g) + 1 cucchiaino olio", kcal: 269, pro: 30, fat: 16, carb: 0 },
+      { id: "bresaola100", name: "Bresaola (100g) + scaglie Grana (20g) + 1 cucchiaio olio", kcal: 320, pro: 39, fat: 17, carb: 0.5 },
+      { id: "crudo100", name: "Prosciutto crudo (100g) + 1 cucchiaino olio", kcal: 315, pro: 26, fat: 23, carb: 0 },
+      { id: "tacchino120", name: "Fesa di tacchino (120g) + 1 cucchiaio olio", kcal: 225, pro: 29, fat: 12, carb: 0.5 },
+      { id: "tartare150", name: "Tartare di manzo (150g) + 1 cucchiaio olio EVO", kcal: 295, pro: 31, fat: 18, carb: 0 },
+      { id: "tonno112", name: "Tonno al naturale (112g sgocc.) + 1 cucchiaio olio + maionese", kcal: 290, pro: 28, fat: 19, carb: 0 },
+      { id: "montasio80", name: "Formaggio Montasio / Asiago (80g)", kcal: 312, pro: 20, fat: 25, carb: 0.5 },
+      { id: "caprino100", name: "Caprino / Stracchino (100g) + 50g prosciutto crudo", kcal: 395, pro: 22, fat: 33, carb: 1.5 },
+      { id: "philadelphia_salmone", name: "Salmone affumicato (100g) + Philadelphia (60g)", kcal: 295, pro: 23, fat: 22, carb: 2.4 }
+    ];
+
+    const VEGS = [
+      { id: "none", name: "— Nessuna verdura —", kcal: 0, pro: 0, fat: 0, carb: 0 },
+      { id: "zucchine225", name: "Zucchine grigliate Orogel (225g - mezza busta)", kcal: 36, pro: 3, fat: 0, carb: 4.5 },
+      { id: "zucchine150", name: "Zucchine grigliate Orogel (150g - 1 porzione)", kcal: 24, pro: 2, fat: 0, carb: 3.0 },
+      { id: "rucola80", name: "Rucola / Valeriana / Lattuga iceberg (80g)", kcal: 16, pro: 1.5, fat: 0, carb: 2.0 },
+      { id: "melanzane200", name: "Melanzane grigliate (200g)", kcal: 48, pro: 2, fat: 0.5, carb: 6.0 },
+      { id: "broccoli200", name: "Broccoli / Cavolfiore al vapore (200g)", kcal: 54, pro: 5, fat: 0.6, carb: 5.5 },
+      { id: "spinaci200", name: "Spinaci / Bieta lessi o microonde (200g)", kcal: 46, pro: 5.5, fat: 0.8, carb: 3.0 }
+    ];
+
+    const PRESETS = [
+      { name: "Grana Padano / Parmigiano", kcal: 392, pro: 33, fat: 28, carb: 0 },
+      { name: "Formaggio Montasio mezzano", kcal: 390, pro: 25, fat: 32, carb: 0.5 },
+      { name: "Prosciutto crudo", kcal: 270, pro: 26, fat: 18, carb: 0 },
+      { name: "Salame / Soppressa friulana", kcal: 410, pro: 26, fat: 34, carb: 0.5 },
+      { name: "Bresaola", kcal: 151, pro: 32, fat: 2.6, carb: 0 },
+      { name: "Salmone norvegese affumicato", kcal: 149, pro: 20, fat: 7.5, carb: 0 },
+      { name: "Philadelphia Classico", kcal: 242, pro: 5.4, fat: 23, carb: 4.0 },
+      { name: "Olio Extra Vergine d'Oliva", kcal: 899, pro: 0, fat: 99.9, carb: 0 },
+      { name: "Cioccolato fondente 85%+", kcal: 580, pro: 9, fat: 48, carb: 14 }
+    ];
+
+    let state = {
+      eggs: true,
+      almonds: true,
+      lecithin: true,
+      lunchMeal: "salmone150",
+      lunchVeg: "zucchine225",
+      dinnerMeal: "none",
+      dinnerVeg: "none",
+      calici: 0,
+      tagli: 0,
+      extras: []
+    };
+
+    function todayISO() {
+      const d = new Date();
+      return d.toISOString().split("T")[0];
+    }
+
+    function init() {
+      const dateInput = document.getElementById("currentDate");
+      dateInput.value = todayISO();
+      dateInput.addEventListener("change", () => loadDay(dateInput.value));
+
+      fillSelect("lunch-meal", MEALS);
+      fillSelect("dinner-meal", MEALS);
+      fillSelect("lunch-veg", VEGS);
+      fillSelect("dinner-veg", VEGS);
+
+      const presetSel = document.getElementById("extra-preset");
+      PRESETS.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${p.name} (${p.kcal} kcal/100g)`;
+        presetSel.appendChild(opt);
+      });
+      fillPreset();
+      loadDay(dateInput.value);
+      renderHistory();
+    }
+
+    function fillSelect(id, list) {
+      const el = document.getElementById(id);
+      list.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.name;
+        el.appendChild(opt);
+      });
+    }
+
+    function fillPreset() {
+      const idx = document.getElementById("extra-preset").value;
+      document.getElementById("extra-name").value = PRESETS[idx].name;
+    }
+
+    function switchTab(name, el) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      ["oggi", "extra", "storico"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = (t === name) ? "block" : "none";
+      });
+      if (name === "storico") renderHistory();
+    }
+
+    function changeWine(type, delta) {
+      state[type] = Math.max(0, (state[type] || 0) + delta);
+      document.getElementById("wine-" + type).textContent = state[type];
+      recalc();
+    }
+
+    function addExtra() {
+      const idx = document.getElementById("extra-preset").value;
+      const preset = PRESETS[idx];
+      const name = document.getElementById("extra-name").value.trim() || preset.name;
+      const grams = parseFloat(document.getElementById("extra-grams").value) || 0;
+      if (grams <= 0) return;
+
+      const factor = grams / 100;
+      state.extras.push({
+        name,
+        grams,
+        kcal: Math.round(preset.kcal * factor),
+        pro: +(preset.pro * factor).toFixed(1),
+        fat: +(preset.fat * factor).toFixed(1),
+        carb: +(preset.carb * factor).toFixed(1)
+      });
+      renderExtras();
+      recalc();
+    }
+
+    function removeExtra(i) {
+      state.extras.splice(i, 1);
+      renderExtras();
+      recalc();
+    }
+
+    function renderExtras() {
+      const box = document.getElementById("extra-list");
+      if (!state.extras.length) {
+        box.innerHTML = `<div style="font-size:0.82rem; color:var(--muted);">Nessun extra aggiunto oggi.</div>`;
+        return;
+      }
+      box.innerHTML = state.extras.map((e, i) => `
+        <div class="extra-item">
+          <div>
+            <strong>${e.name}</strong> (${e.grams}g)<br/>
+            <span style="font-size:0.78rem; color:var(--muted);">${e.kcal} kcal · ${e.pro}g P · ${e.fat}g G · ${e.carb}g C</span>
+          </div>
+          <button class="btn-del" onclick="removeExtra(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function recalc() {
+      state.eggs = document.getElementById("chk-eggs").checked;
+      state.almonds = document.getElementById("chk-almonds").checked;
+      state.lecithin = document.getElementById("chk-lecithin").checked;
+      state.lunchMeal = document.getElementById("lunch-meal").value;
+      state.lunchVeg = document.getElementById("lunch-veg").value;
+      state.dinnerMeal = document.getElementById("dinner-meal").value;
+      state.dinnerVeg = document.getElementById("dinner-veg").value;
+
+      let kcal = 0, pro = 0, fat = 0, carb = 0;
+
+      if (state.eggs) { kcal += 155; pro += 13; fat += 11; carb += 0.6; }
+      if (state.almonds) { kcal += 170; pro += 6; fat += 15; carb += 2; }
+      if (state.lecithin) { kcal += 35; fat += 4; }
+
+      [MEALS.find(m => m.id === state.lunchMeal),
+       VEGS.find(v => v.id === state.lunchVeg),
+       MEALS.find(m => m.id === state.dinnerMeal),
+       VEGS.find(v => v.id === state.dinnerVeg)].forEach(x => {
+        if (x) { kcal += x.kcal; pro += x.pro; fat += x.fat; carb += x.carb; }
+      });
+
+      kcal += state.calici * 105 + state.tagli * 75;
+      carb += state.calici * 0.3 + state.tagli * 0.2;
+
+      state.extras.forEach(e => {
+        kcal += e.kcal; pro += e.pro; fat += e.fat; carb += e.carb;
+      });
+
+      document.getElementById("tot-kcal").textContent = Math.round(kcal);
+      document.getElementById("tot-pro").textContent = Math.round(pro) + "g";
+      document.getElementById("tot-fat").textContent = Math.round(fat) + "g";
+      document.getElementById("tot-carb").textContent = carb.toFixed(1) + "g";
+
+      const statKcal = document.getElementById("stat-kcal");
+      if (kcal > 1520) statKcal.classList.add("warn");
+      else statKcal.classList.remove("warn");
+
+      saveDay(false);
+    }
+
+    function getAllDays() {
+      return JSON.parse(localStorage.getItem("keto_history_v2") || "{}");
+    }
+
+    function saveDay(showMsg) {
+      const date = document.getElementById("currentDate").value || todayISO();
+      const all = getAllDays();
+      all[date] = {
+        ...state,
+        summary: {
+          kcal: document.getElementById("tot-kcal").textContent,
+          pro: document.getElementById("tot-pro").textContent,
+          fat: document.getElementById("tot-fat").textContent,
+          carb: document.getElementById("tot-carb").textContent
+        }
+      };
+      localStorage.setItem("keto_history_v2", JSON.stringify(all));
+      if (showMsg) {
+        const t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
+        renderHistory();
+      }
+    }
+
+    function loadDay(date) {
+      const all = getAllDays();
+      if (all[date]) {
+        state = { ...all[date] };
+      } else {
+        state = {
+          eggs: true, almonds: true, lecithin: true,
+          lunchMeal: "none", lunchVeg: "none",
+          dinnerMeal: "none", dinnerVeg: "none",
+          calici: 0, tagli: 0, extras: []
+        };
+      }
+      document.getElementById("chk-eggs").checked = !!state.eggs;
+      document.getElementById("chk-almonds").checked = !!state.almonds;
+      document.getElementById("chk-lecithin").checked = !!state.lecithin;
+      document.getElementById("lunch-meal").value = state.lunchMeal || "none";
+      document.getElementById("lunch-veg").value = state.lunchVeg || "none";
+      document.getElementById("dinner-meal").value = state.dinnerMeal || "none";
+      document.getElementById("dinner-veg").value = state.dinnerVeg || "none";
+      document.getElementById("wine-calici").textContent = state.calici || 0;
+      document.getElementById("wine-tagli").textContent = state.tagli || 0;
+      renderExtras();
+      recalc();
+    }
+
+    function renderHistory() {
+      const all = getAllDays();
+      const dates = Object.keys(all).sort().reverse();
+      const box = document.getElementById("history-list");
+      if (!dates.length) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Nessuna giornata salvata ancora.</div>`;
+        return;
+      }
+      box.innerHTML = dates.map(d => {
+        const item = all[d];
+        const s = item.summary || { kcal: "-", pro: "-", fat: "-", carb: "-" };
+        return `
+          <div class="card history-card" style="cursor:pointer;" onclick="selectHistoryDate('${d}')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>📅 ${d}</strong>
+              <span class="badge">${s.kcal} kcal</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
+              P: ${s.pro} · G: ${s.fat} · C: ${s.carb} · 🍷 ${item.calici || 0} calici, ${item.tagli || 0} tagli
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectHistoryDate(d) {
+      document.getElementById("currentDate").value = d;
+      loadDay(d);
+      switchTab("oggi", document.querySelectorAll(".tab")[0]);
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
