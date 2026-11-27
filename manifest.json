@@ -1,23 +1,24 @@
 {
   "name": "Keto Blocchi & Frasca",
-  "short_name": "KetoApp",
-  "description": "Tracker chetogenico a blocchi con gestione vino, tagli da frasca, extra a peso e storico.",
+  "short_name": "Keto Frasca",
+  "description": "Diario chetogenico a 4 blocchi, piatti veloci, spuntini, frasca e allenamento",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f4",
-  "theme_color": "#1e3a2f",
+  "background_color": "#f8f6f2",
+  "theme_color": "#2f5d46",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
