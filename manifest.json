@@ -1,10 +1,10 @@
 {
   "name": "Keto Blocchi & Frasca",
   "short_name": "Keto Frasca",
-  "description": "Diario chetogenico a 4 blocchi, piatti veloci, spuntini, frasca e allenamento",
+  "description": "Diario chetogenico a 4 blocchi, piatti veloci, spuntini, frasca, macro e allenamento",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f8f6f2",
+  "background_color": "#f6f3ed",
   "theme_color": "#2f5d46",
   "orientation": "portrait",
   "icons": [
