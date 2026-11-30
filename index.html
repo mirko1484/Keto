@@ -54,8 +54,8 @@
       gap: 10px;
     }
     .brand img {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: #faf7f2;
       padding: 2px;
@@ -242,7 +242,7 @@
     }
     label.field-lbl {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--muted);
       margin: 8px 0 4px;
@@ -255,7 +255,7 @@
       border-radius: 11px;
       border: 1.5px solid var(--border);
       background: #fcfbf9;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-family: inherit;
       color: var(--text);
     }
@@ -270,6 +270,36 @@
       border-radius: 12px;
       background: #f8f5ef;
       border: 1px dashed #cfc7b8;
+    }
+    .veg-slot {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: #faf8f4;
+      border: 1px solid #ece7dc;
+    }
+    .veg-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .veg-slot-head .v-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .veg-slot-head .v-stat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .veg-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+      align-items: center;
     }
     .row-2 {
       display: grid;
@@ -487,13 +517,57 @@
       line-height: 1.38;
       margin-top: 8px;
     }
+    .coach-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f6f8f6;
+      border: 1px solid #d5e2da;
+    }
+    .coach-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .coach-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      line-height: 1.38;
+      color: var(--text);
+    }
+    .coach-tag-alert {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .coach-tag-ok {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .est-pill {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #efeae0;
+      color: var(--muted);
+      margin-left: 4px;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-top">
       <div class="brand">
-        <img src="./icon-192.png" alt="Albero della Vita" />
+        <img src="./icon-192.png" alt="Albero ad acquerello" />
         <div>
           <h1>Keto Blocchi & Frasca</h1>
           <small>4 Blocchi • Zero Fornelli & Routine</small>
@@ -542,7 +616,7 @@
         </div>
         <div class="quick-grid" id="snackGrid"></div>
         <div class="tip-banner">
-          💡 <strong>Modalità giorni da 6 tagli di vino (~500 kcal):</strong> per non arrivare a 2000 kcal, tieni leggeri gli spuntini (es. solo 2 uova sode) e riduci mandorle, cioccolato o extra calorici.
+          💡 <strong>Giorni da 6 tagli di vino (~510 kcal):</strong> tieni leggeri gli spuntini (es. solo 2 uova sode) e riduci mandorle, cioccolato o extra calorici per restare in linea.
         </div>
       </div>
 
@@ -556,22 +630,35 @@
         <select id="lunchMain" onchange="saveMeal('lunch')"></select>
 
         <div id="lunchCustomBox" class="custom-weight-box hidden">
-          <label class="field-lbl" style="margin-top:0;">Componi a peso (es. 150g salmone)</label>
+          <label class="field-lbl" style="margin-top:0;">Componi a peso (es. 150g salmone o tartara)</label>
           <div class="row-weight">
             <select id="lunchCustomFood" onchange="saveMeal('lunch')"></select>
-            <input type="number" id="lunchCustomGrams" placeholder="Grammi" min="1" max="1500" onchange="saveMeal('lunch')" />
+            <input type="number" id="lunchCustomGrams" placeholder="Grammi" min="0" max="1500" onchange="saveMeal('lunch')" />
           </div>
           <div id="lunchCustomPreview" style="font-size:0.75rem; color:var(--muted); margin-top:6px;"></div>
         </div>
 
-        <div class="row-2">
-          <div>
-            <label class="field-lbl">Verdura 1</label>
-            <select id="lunchVeg1" onchange="saveMeal('lunch')"></select>
+        <!-- VERDURA 1 PRANZO -->
+        <div class="veg-slot">
+          <div class="veg-slot-head">
+            <span class="v-lbl">Verdura 1 (scelta + grammi)</span>
+            <span class="v-stat" id="lunchVeg1Stat">0 kcal • 0g carb</span>
           </div>
-          <div>
-            <label class="field-lbl">Verdura 2 (opz.)</label>
-            <select id="lunchVeg2" onchange="saveMeal('lunch')"></select>
+          <div class="veg-row">
+            <select id="lunchVeg1" onchange="onVegSelectChange('lunch', 1)"></select>
+            <input type="number" id="lunchVeg1Grams" placeholder="Grammi" min="0" max="1500" onchange="saveMeal('lunch')" />
+          </div>
+        </div>
+
+        <!-- VERDURA 2 PRANZO -->
+        <div class="veg-slot">
+          <div class="veg-slot-head">
+            <span class="v-lbl">Verdura 2 opz. (scelta + grammi)</span>
+            <span class="v-stat" id="lunchVeg2Stat">0 kcal • 0g carb</span>
+          </div>
+          <div class="veg-row">
+            <select id="lunchVeg2" onchange="onVegSelectChange('lunch', 2)"></select>
+            <input type="number" id="lunchVeg2Grams" placeholder="Grammi" min="0" max="1500" onchange="saveMeal('lunch')" />
           </div>
         </div>
 
@@ -594,22 +681,35 @@
         <select id="dinnerMain" onchange="saveMeal('dinner')"></select>
 
         <div id="dinnerCustomBox" class="custom-weight-box hidden">
-          <label class="field-lbl" style="margin-top:0;">Componi a peso (es. 150g salmone)</label>
+          <label class="field-lbl" style="margin-top:0;">Componi a peso (es. 150g salmone o stracchino)</label>
           <div class="row-weight">
             <select id="dinnerCustomFood" onchange="saveMeal('dinner')"></select>
-            <input type="number" id="dinnerCustomGrams" placeholder="Grammi" min="1" max="1500" onchange="saveMeal('dinner')" />
+            <input type="number" id="dinnerCustomGrams" placeholder="Grammi" min="0" max="1500" onchange="saveMeal('dinner')" />
           </div>
           <div id="dinnerCustomPreview" style="font-size:0.75rem; color:var(--muted); margin-top:6px;"></div>
         </div>
 
-        <div class="row-2">
-          <div>
-            <label class="field-lbl">Verdura 1</label>
-            <select id="dinnerVeg1" onchange="saveMeal('dinner')"></select>
+        <!-- VERDURA 1 CENA -->
+        <div class="veg-slot">
+          <div class="veg-slot-head">
+            <span class="v-lbl">Verdura 1 (scelta + grammi)</span>
+            <span class="v-stat" id="dinnerVeg1Stat">0 kcal • 0g carb</span>
           </div>
-          <div>
-            <label class="field-lbl">Verdura 2 (opz.)</label>
-            <select id="dinnerVeg2" onchange="saveMeal('dinner')"></select>
+          <div class="veg-row">
+            <select id="dinnerVeg1" onchange="onVegSelectChange('dinner', 1)"></select>
+            <input type="number" id="dinnerVeg1Grams" placeholder="Grammi" min="0" max="1500" onchange="saveMeal('dinner')" />
+          </div>
+        </div>
+
+        <!-- VERDURA 2 CENA -->
+        <div class="veg-slot">
+          <div class="veg-slot-head">
+            <span class="v-lbl">Verdura 2 opz. (scelta + grammi)</span>
+            <span class="v-stat" id="dinnerVeg2Stat">0 kcal • 0g carb</span>
+          </div>
+          <div class="veg-row">
+            <select id="dinnerVeg2" onchange="onVegSelectChange('dinner', 2)"></select>
+            <input type="number" id="dinnerVeg2Grams" placeholder="Grammi" min="0" max="1500" onchange="saveMeal('dinner')" />
           </div>
         </div>
 
@@ -647,44 +747,48 @@
         <div class="extra-list" id="extraList"></div>
       </div>
 
-
-      <!-- RICERCA LIBERA A TESTO ("IL CASINO") -->
+      <!-- RICERCA LIBERA A TESTO CON CALCOLO AUTOMATICO -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">📝 Scrivi cosa hai mangiato (Ricerca libera)</span>
+          <span class="card-title">📝 Scrivi cosa hai mangiato (Calcolo automatico)</span>
           <span class="badge warn" id="freeTextBadge">Anti-sgarro</span>
         </div>
         <p style="font-size:0.78rem; color:var(--muted); margin:0 0 8px; line-height:1.35;">
-          Scrivi liberamente cosa ti è venuto in mente (es. <em>"3 mele"</em>, <em>"una banana"</em>, <em>"2 fette di pane"</em>, <em>"un trancio di pizza"</em>, <em>"150g pasta"</em>) e l'app stima subito calorie, carboidrati e macro.
+          Scrivi in linguaggio naturale — ad es. <em>"due mele Fuji"</em>, <em>"una banana Chiquita"</em>, <em>"15g polenta"</em>, <em>"una fetta di soppressa"</em> — e l'app stima subito <strong>peso, calorie, proteine, grassi e carboidrati</strong>. Puoi aggiungerla subito o ritoccare i numeri se vuoi.
         </p>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="freeFoodInput" placeholder="Es. tre mele, una banana, 2 brioche..." onkeydown="if(event.key==='Enter') lookupFreeFood()" />
-          <button class="btn btn-primary" onclick="lookupFreeFood()">Cerca</button>
+          <input type="text" id="freeFoodInput" placeholder="Es. due mele Fuji, una banana Chiquita..." onkeydown="if(event.key==='Enter') lookupFreeFood()" />
+          <button class="btn btn-primary" onclick="lookupFreeFood()">Calcola</button>
         </div>
         <div id="freeFoodResult" class="custom-weight-box hidden" style="margin-top:10px;">
-          <div style="font-size:0.83rem; font-weight:700;" id="freeFoodTitle"></div>
-          <div style="font-size:0.76rem; color:var(--muted); margin:3px 0 8px;" id="freeFoodNote"></div>
-          <div class="row-2" style="gap:6px; margin-bottom:6px;">
-            <div>
-              <label class="field-lbl" style="margin:0 0 2px;">Kcal</label>
-              <input type="number" id="freeKcalVal" min="0" max="5000" />
+          <div style="font-size:0.84rem; font-weight:800;" id="freeFoodTitle"></div>
+          <div style="font-size:0.77rem; color:var(--text); margin:4px 0 8px; line-height:1.35;" id="freeFoodSummary"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" onclick="confirmFreeFood()">✓ Aggiungi subito</button>
+            <button class="btn btn-outline" style="padding:10px 12px; font-size:0.8rem;" onclick="toggleManualFreeEdit()">Modifica valori</button>
+          </div>
+          <div id="freeManualEditBox" class="hidden" style="margin-top:10px; padding-top:8px; border-top:1px dashed #cfc7b8;">
+            <div class="row-2" style="gap:6px; margin-bottom:6px;">
+              <div>
+                <label class="field-lbl" style="margin:0 0 2px;">Kcal</label>
+                <input type="number" id="freeKcalVal" min="0" max="5000" />
+              </div>
+              <div>
+                <label class="field-lbl" style="margin:0 0 2px;">Carboidrati (g)</label>
+                <input type="number" id="freeCarbsVal" step="0.1" min="0" max="500" />
+              </div>
             </div>
-            <div>
-              <label class="field-lbl" style="margin:0 0 2px;">Carboidrati (g)</label>
-              <input type="number" id="freeCarbsVal" step="0.1" min="0" max="500" />
+            <div class="row-2" style="gap:6px;">
+              <div>
+                <label class="field-lbl" style="margin:0 0 2px;">Proteine (g)</label>
+                <input type="number" id="freeProtVal" step="0.1" min="0" max="300" />
+              </div>
+              <div>
+                <label class="field-lbl" style="margin:0 0 2px;">Grassi (g)</label>
+                <input type="number" id="freeFatVal" step="0.1" min="0" max="300" />
+              </div>
             </div>
           </div>
-          <div class="row-2" style="gap:6px; margin-bottom:8px;">
-            <div>
-              <label class="field-lbl" style="margin:0 0 2px;">Proteine (g)</label>
-              <input type="number" id="freeProtVal" step="0.1" min="0" max="300" />
-            </div>
-            <div>
-              <label class="field-lbl" style="margin:0 0 2px;">Grassi (g)</label>
-              <input type="number" id="freeFatVal" step="0.1" min="0" max="300" />
-            </div>
-          </div>
-          <button class="btn btn-primary" style="width:100%;" onclick="confirmFreeFood()">Aggiungi alla giornata</button>
         </div>
       </div>
 
@@ -716,7 +820,7 @@
         </div>
       </div>
 
-      <!-- DIAGRAMMA FINALE MACROS & BILANCIO -->
+      <!-- DIAGRAMMA FINALE MACROS, BILANCIO & COACH -->
       <div class="card" id="summaryChartCard">
         <div class="card-header">
           <span class="card-title">📊 Diagramma Finale Giornata</span>
@@ -784,7 +888,13 @@
           <div class="progress-fill" id="kcalBar" style="width:0%"></div>
         </div>
         <div style="margin-top:6px; font-size:0.75rem; color:var(--muted); text-align:center;">
-          Riferimento target netto: <strong>1450 kcal</strong>
+          Riferimento target netto: <strong>1450 kcal</strong> • Soglia carboidrati: <strong>25g</strong>
+        </div>
+
+        <!-- ANALISI E CORREZIONI AUTOMATICHE -->
+        <div class="coach-box" id="coachBox">
+          <div class="coach-title">🧭 Lettura del giorno & come aggiustare</div>
+          <ul class="coach-list" id="coachList"></ul>
         </div>
 
         <div style="margin-top:12px;">
@@ -817,10 +927,10 @@
   </div>
 
   <script>
-    // Valori nutrizionali per 100g per opzione libera a peso
     const FOODS_PER_100G = [
       { id: 'salmone_aff', name: 'Salmone affumicato', kcal: 185, carbs: 0, prot: 20, fat: 11.5 },
       { id: 'salmone_fresco', name: 'Salmone fresco', kcal: 208, carbs: 0, prot: 20, fat: 13.5 },
+      { id: 'tartara', name: 'Tartara di manzo (magra)', kcal: 135, carbs: 0, prot: 21, fat: 5.5 },
       { id: 'salsiccia', name: 'Salsiccia', kcal: 295, carbs: 1, prot: 16, fat: 25 },
       { id: 'bresaola', name: 'Bresaola', kcal: 151, carbs: 0, prot: 32, fat: 2.6 },
       { id: 'crudo', name: 'Prosciutto Crudo', kcal: 225, carbs: 0.3, prot: 26, fat: 13.5 },
@@ -832,7 +942,6 @@
       { id: 'philadelphia', name: 'Philadelphia Classico', kcal: 245, carbs: 3.5, prot: 6, fat: 23 },
       { id: 'montasio', name: 'Formaggio Montasio', kcal: 390, carbs: 0, prot: 26, fat: 32 },
       { id: 'grana', name: 'Grana Padano / Parmigiano', kcal: 392, carbs: 0, prot: 33, fat: 28 },
-      { id: 'tartara', name: 'Tartara di manzo (magra)', kcal: 135, carbs: 0, prot: 21, fat: 5.5 },
       { id: 'pollo', name: 'Petto di pollo / Roast-beef', kcal: 115, carbs: 0, prot: 23, fat: 2.2 },
       { id: 'uova', name: 'Uova intere', kcal: 155, carbs: 0.7, prot: 12.6, fat: 11.2 },
       { id: 'mandorle', name: 'Mandorle', kcal: 580, carbs: 9, prot: 21, fat: 50 },
@@ -850,6 +959,7 @@
     const MAINS = [
       { id: 'none', name: '-- Nessun piatto principale --', kcal: 0, carbs: 0, prot: 0, fat: 0 },
       { id: 'custom_weight', name: '⚖️ Componi a peso (scegli alimento + grammi)', kcal: 0, carbs: 0, prot: 0, fat: 0 },
+      { id: 'tartara_150', name: 'Tartara di manzo magra (150g)', kcal: 203, carbs: 0, prot: 31.5, fat: 8.3 },
       { id: 'salsiccia', name: 'Salsiccia (150g / 2 pz)', kcal: 440, carbs: 1.5, prot: 24, fat: 37.5 },
       { id: 'bresaola', name: 'Bresaola (100g) + Grana (20g)', kcal: 230, carbs: 0, prot: 38.6, fat: 8.2 },
       { id: 'crudo', name: 'Prosciutto Crudo (100g)', kcal: 225, carbs: 0.3, prot: 26, fat: 13.5 },
@@ -860,21 +970,20 @@
       { id: 'philadelphia_prosciutto', name: 'Crudo/Cotto (80g) + Philadelphia (60g)', kcal: 310, carbs: 2.3, prot: 22, fat: 23.5 },
       { id: 'formaggi_misti', name: 'Tagliere Montasio / Parmigiano (80g)', kcal: 312, carbs: 0, prot: 21, fat: 25.6 },
       { id: 'uova_piatto', name: 'Frittata / 3 Uova al piatto', kcal: 235, carbs: 1.1, prot: 19, fat: 16.8 },
-      { id: 'tartara_150', name: 'Tartara di manzo (150g)', kcal: 203, carbs: 0, prot: 31.5, fat: 8.3 },
       { id: 'pollo_freddo', name: 'Petto di pollo / Roast-beef freddo (150g)', kcal: 173, carbs: 0, prot: 34.5, fat: 3.3 }
     ];
 
     const VEGGIES = [
-      { id: 'none', name: '-- Nessuna verdura --', kcal: 0, carbs: 0, prot: 0, fat: 0 },
-      { id: 'verza', name: 'Verza stufata / saltata (150g)', kcal: 42, carbs: 4.5, prot: 2, fat: 0.3 },
-      { id: 'finocchi', name: 'Finocchi crudi / gratinati (150g)', kcal: 35, carbs: 3.5, prot: 1.8, fat: 0.2 },
-      { id: 'valerianella', name: 'Valerianella / Songino (80g)', kcal: 18, carbs: 1.5, prot: 1.6, fat: 0.3 },
-      { id: 'rucola', name: 'Rucola fresca (60g)', kcal: 16, carbs: 1.3, prot: 1.5, fat: 0.3 },
-      { id: 'iceberg', name: 'Insalata Iceberg / Verde (100g)', kcal: 15, carbs: 1.8, prot: 1, fat: 0.2 },
-      { id: 'melanzane', name: 'Melanzane grigliate (200g)', kcal: 55, carbs: 5.2, prot: 2.2, fat: 0.4 },
-      { id: 'zucchine', name: 'Zucchine grigliate / trifolate (200g)', kcal: 36, carbs: 4.2, prot: 2.4, fat: 0.3 },
-      { id: 'broccoli', name: 'Broccoli / Cavolfiore al vapore (180g)', kcal: 52, carbs: 4.8, prot: 4.5, fat: 0.6 },
-      { id: 'spinaci', name: 'Spinaci saltati (150g)', kcal: 38, carbs: 2.1, prot: 4.2, fat: 0.7 }
+      { id: 'none', name: '-- Nessuna verdura (0 kcal) --', defaultGrams: 0, kcal100: 0, carbs100: 0, prot100: 0, fat100: 0 },
+      { id: 'verza', name: 'Verza', defaultGrams: 150, kcal100: 28, carbs100: 3.0, prot100: 1.3, fat100: 0.2 },
+      { id: 'finocchi', name: 'Finocchi', defaultGrams: 150, kcal100: 23, carbs100: 2.3, prot100: 1.2, fat100: 0.1 },
+      { id: 'valerianella', name: 'Valerianella / Songino', defaultGrams: 80, kcal100: 22, carbs100: 1.9, prot100: 2.0, fat100: 0.4 },
+      { id: 'rucola', name: 'Rucola fresca', defaultGrams: 60, kcal100: 27, carbs100: 2.2, prot100: 2.5, fat100: 0.5 },
+      { id: 'iceberg', name: 'Insalata Iceberg / Verde', defaultGrams: 100, kcal100: 15, carbs100: 1.8, prot100: 1.0, fat100: 0.2 },
+      { id: 'melanzane', name: 'Melanzane', defaultGrams: 200, kcal100: 28, carbs100: 2.6, prot100: 1.1, fat100: 0.2 },
+      { id: 'zucchine', name: 'Zucchine', defaultGrams: 200, kcal100: 18, carbs100: 2.1, prot100: 1.2, fat100: 0.15 },
+      { id: 'broccoli', name: 'Broccoli / Cavolfiore', defaultGrams: 180, kcal100: 29, carbs100: 2.7, prot100: 2.5, fat100: 0.3 },
+      { id: 'spinaci', name: 'Spinaci', defaultGrams: 150, kcal100: 25, carbs100: 1.4, prot100: 2.8, fat100: 0.5 }
     ];
 
     const DRINKS = [
@@ -885,8 +994,46 @@
       { id: 'vodka_tonica', name: '🍸 Vodka + Tonica Zero', sub: '~98 kcal • 0g carb', kcal: 98, carbs: 0 }
     ];
 
-    const STORAGE_KEY = 'keto_frasca_db_v3';
+    // Database ricco per stima automatica peso + macro (incluse varietà/marche comuni come mele Fuji, banana Chiquita, ecc.)
+    const FREE_FOOD_DB = [
+      { keys: ['mela fuji', 'mele fuji', 'fuji'], unitGrams: 190, kcal100: 54, carbs100: 13.2, prot100: 0.3, fat100: 0.2, label: 'Mela Fuji media (~190g)' },
+      { keys: ['mela', 'mele'], unitGrams: 180, kcal100: 52, carbs100: 12.8, prot100: 0.3, fat100: 0.2, label: 'Mela media (~180g)' },
+      { keys: ['banana chiquita', 'banane chiquita', 'chiquita', 'banana', 'banane'], unitGrams: 120, kcal100: 89, carbs100: 20.5, prot100: 1.1, fat100: 0.3, label: 'Banana media (~120g sbucciata)' },
+      { keys: ['polenta'], unitGrams: 100, kcal100: 72, carbs100: 15.5, prot100: 1.6, fat100: 0.3, label: 'Polenta (~100g)' },
+      { keys: ['soppressa', 'soppressata'], unitGrams: 25, kcal100: 380, carbs100: 0.2, prot100: 22, fat100: 32, label: 'Fetta soppressa (~25g)' },
+      { keys: ['pera', 'pere'], unitGrams: 170, kcal100: 57, carbs100: 12.5, prot100: 0.4, fat100: 0.1, label: 'Pera media (~170g)' },
+      { keys: ['arancia', 'arance'], unitGrams: 160, kcal100: 47, carbs100: 9.5, prot100: 0.9, fat100: 0.1, label: 'Arancia media (~160g)' },
+      { keys: ['mandarino', 'mandarini', 'clementina', 'clementine'], unitGrams: 80, kcal100: 53, carbs100: 11.5, prot100: 0.8, fat100: 0.3, label: 'Mandarino/Clementina (~80g)' },
+      { keys: ['fragola', 'fragole'], unitGrams: 150, kcal100: 32, carbs100: 5.3, prot100: 0.7, fat100: 0.3, label: 'Porzione fragole (~150g)' },
+      { keys: ['uva'], unitGrams: 150, kcal100: 69, carbs100: 16.5, prot100: 0.6, fat100: 0.2, label: 'Grappolino uva (~150g)' },
+      { keys: ['kiwi'], unitGrams: 80, kcal100: 61, carbs100: 12.0, prot100: 1.1, fat100: 0.5, label: 'Kiwi medio (~80g)' },
+      { keys: ['pane', 'fetta di pane', 'fette di pane', 'panino'], unitGrams: 40, kcal100: 270, carbs100: 52, prot100: 8.5, fat100: 1.5, label: 'Fetta di pane (~40g)' },
+      { keys: ['pasta', 'spaghetti', 'penne', 'fusilli'], unitGrams: 100, kcal100: 355, carbs100: 71, prot100: 12, fat100: 1.5, label: 'Pasta secca (~100g)' },
+      { keys: ['riso'], unitGrams: 100, kcal100: 360, carbs100: 79, prot100: 7, fat100: 0.6, label: 'Riso crudo (~100g)' },
+      { keys: ['pizza', 'trancio di pizza', 'fetta di pizza'], unitGrams: 180, kcal100: 265, carbs100: 33, prot100: 10, fat100: 10, label: 'Trancio di pizza (~180g)' },
+      { keys: ['brioche', 'cornetto', 'brioches', 'cornetti'], unitGrams: 65, kcal100: 410, carbs100: 46, prot100: 7.5, fat100: 21, label: 'Brioche / Cornetto (~65g)' },
+      { keys: ['biscotto', 'biscotti'], unitGrams: 15, kcal100: 450, carbs100: 68, prot100: 7, fat100: 16, label: 'Biscotto (~15g)' },
+      { keys: ['gelato', 'coppetta', 'cono'], unitGrams: 120, kcal100: 210, carbs100: 24, prot100: 3.5, fat100: 11, label: 'Porzione gelato (~120g)' },
+      { keys: ['patatine', 'chips'], unitGrams: 50, kcal100: 535, carbs100: 51, prot100: 6, fat100: 34, label: 'Porzione patatine (~50g)' },
+      { keys: ['cioccolato', 'cioccolata', 'tavoletta'], unitGrams: 30, kcal100: 545, carbs100: 55, prot100: 7, fat100: 32, label: 'Porzione cioccolato (~30g)' },
+      { keys: ['birra', 'birre'], unitGrams: 330, kcal100: 43, carbs100: 3.6, prot100: 0.4, fat100: 0, label: 'Birra lattina/bottiglia (330ml)' },
+      { keys: ['frico'], unitGrams: 150, kcal100: 480, carbs100: 14, prot100: 16, fat100: 40, label: 'Porzione frico (~150g)' },
+      { keys: ['tartara'], unitGrams: 150, kcal100: 135, carbs100: 0, prot100: 21, fat100: 5.5, label: 'Tartara di manzo magra (~150g)' },
+      { keys: ['salmone'], unitGrams: 150, kcal100: 195, carbs100: 0, prot100: 20, fat100: 12.5 },
+      { keys: ['uovo', 'uova'], unitGrams: 55, kcal100: 155, carbs100: 0.7, prot100: 12.6, fat100: 11.2 },
+      { keys: ['mandorla', 'mandorle'], unitGrams: 1.2, kcal100: 580, carbs100: 9, prot100: 21, fat100: 50 }
+    ];
+
+    const WORD_NUMS = {
+      'un': 1, 'uno': 1, 'una': 1, "un'": 1,
+      'due': 2, 'tre': 3, 'quattro': 4, 'cinque': 5,
+      'sei': 6, 'sette': 7, 'otto': 8, 'nove': 9, 'dieci': 10,
+      'mezzo': 0.5, 'mezza': 0.5, 'un paio': 2
+    };
+
+    const STORAGE_KEY = 'keto_frasca_db_v6';
     let currentDayKey = getTodayISO();
+    let pendingFreeFood = null;
 
     function getTodayISO() {
       const now = new Date();
@@ -909,10 +1056,12 @@
     function defaultMeal() {
       return {
         main: 'none',
-        customFood: 'salmone_aff',
+        customFood: 'tartara',
         customGrams: 150,
         veg1: 'none',
+        veg1Grams: 150,
         veg2: 'none',
+        veg2Grams: 150,
         oil: '0'
       };
     }
@@ -956,6 +1105,12 @@
       setTimeout(() => { if (fb) fb.textContent = ''; }, 3500);
     }
 
+    function vegOptionLabel(v) {
+      if (v.id === 'none') return v.name;
+      const defKcal = Math.round((v.kcal100 * v.defaultGrams) / 100);
+      return `${v.name} (~${defKcal} kcal/porz • ${v.kcal100} kcal/100g)`;
+    }
+
     function populateSelects() {
       ['lunchMain', 'dinnerMain'].forEach(id => {
         const sel = document.getElementById(id);
@@ -972,12 +1127,25 @@
 
       ['lunchVeg1', 'lunchVeg2', 'dinnerVeg1', 'dinnerVeg2'].forEach(id => {
         const sel = document.getElementById(id);
-        sel.innerHTML = VEGGIES.map(v => `<option value="${v.id}">${v.name}</option>`).join('');
+        sel.innerHTML = VEGGIES.map(v => `<option value="${v.id}">${vegOptionLabel(v)}</option>`).join('');
       });
 
       const extraSel = document.getElementById('extraPreset');
       extraSel.innerHTML = `<option value="">-- Alimento a peso (per 100g) --</option>` +
         FOODS_PER_100G.map(f => `<option value="${f.id}">${f.name} (${f.kcal} kcal/100g)</option>`).join('');
+    }
+
+    function onVegSelectChange(mealType, slotNum) {
+      const selId = `${mealType}Veg${slotNum}`;
+      const gramsId = `${mealType}Veg${slotNum}Grams`;
+      const chosenId = document.getElementById(selId).value;
+      const vObj = VEGGIES.find(x => x.id === chosenId) || VEGGIES[0];
+      if (vObj.id === 'none') {
+        document.getElementById(gramsId).value = 0;
+      } else if (vObj.defaultGrams > 0) {
+        document.getElementById(gramsId).value = vObj.defaultGrams;
+      }
+      saveMeal(mealType);
     }
 
     function toggleSnack(id) {
@@ -990,12 +1158,17 @@
       updateDayData(day => {
         const prev = day[mealType] || defaultMeal();
         const gramsVal = parseFloat(document.getElementById(mealType + 'CustomGrams').value);
+        const v1g = parseFloat(document.getElementById(mealType + 'Veg1Grams').value);
+        const v2g = parseFloat(document.getElementById(mealType + 'Veg2Grams').value);
+
         day[mealType] = {
           main: document.getElementById(mealType + 'Main').value,
-          customFood: document.getElementById(mealType + 'CustomFood').value || prev.customFood || 'salmone_aff',
-          customGrams: !isNaN(gramsVal) && gramsVal >= 0 ? gramsVal : (prev.customGrams || 150),
+          customFood: document.getElementById(mealType + 'CustomFood').value || prev.customFood || 'tartara',
+          customGrams: !isNaN(gramsVal) && gramsVal >= 0 ? gramsVal : (prev.customGrams ?? 150),
           veg1: document.getElementById(mealType + 'Veg1').value,
+          veg1Grams: !isNaN(v1g) && v1g >= 0 ? v1g : (prev.veg1Grams ?? 150),
           veg2: document.getElementById(mealType + 'Veg2').value,
+          veg2Grams: !isNaN(v2g) && v2g >= 0 ? v2g : (prev.veg2Grams ?? 150),
           oil: document.getElementById(mealType + 'Oil').value
         };
       });
@@ -1027,7 +1200,8 @@
           kcal: Math.round(food.kcal * factor),
           carbs: +(food.carbs * factor).toFixed(1),
           prot: +(food.prot * factor).toFixed(1),
-          fat: +(food.fat * factor).toFixed(1)
+          fat: +(food.fat * factor).toFixed(1),
+          sourceType: 'extra'
         });
       });
       document.getElementById('extraGrams').value = '';
@@ -1059,9 +1233,26 @@
       });
     }
 
-    function calcMealTotals(meal) {
+    function calcVegItem(vegId, grams) {
+      const v = VEGGIES.find(x => x.id === vegId) || VEGGIES[0];
+      const g = Math.max(0, parseFloat(grams) || 0);
+      if (v.id === 'none' || g === 0) {
+        return { kcal: 0, carbs: 0, prot: 0, fat: 0, grams: 0, name: v.name };
+      }
+      const f = g / 100;
+      return {
+        kcal: v.kcal100 * f,
+        carbs: v.carbs100 * f,
+        prot: v.prot100 * f,
+        fat: v.fat100 * f,
+        grams: g,
+        name: `${v.name} (${g}g)`
+      };
+    }
+
+    function calcMealBreakdown(meal) {
       const mObj = meal || defaultMeal();
-      let mainKcal = 0, mainCarbs = 0, mainProt = 0, mainFat = 0;
+      let mainKcal = 0, mainCarbs = 0, mainProt = 0, mainFat = 0, mainLabel = '';
 
       if (mObj.main === 'custom_weight') {
         const f = FOODS_PER_100G.find(x => x.id === mObj.customFood) || FOODS_PER_100G[0];
@@ -1071,16 +1262,20 @@
         mainCarbs = f.carbs * factor;
         mainProt = f.prot * factor;
         mainFat = f.fat * factor;
+        mainLabel = `${f.name} (${g}g)`;
       } else {
         const m = MAINS.find(x => x.id === mObj.main) || MAINS[0];
         mainKcal = m.kcal;
         mainCarbs = m.carbs;
         mainProt = m.prot;
         mainFat = m.fat;
+        mainLabel = m.id !== 'none' ? m.name : '';
       }
 
-      const v1 = VEGGIES.find(x => x.id === mObj.veg1) || VEGGIES[0];
-      const v2 = VEGGIES.find(x => x.id === mObj.veg2) || VEGGIES[0];
+      const v1g = mObj.veg1Grams !== undefined ? mObj.veg1Grams : (VEGGIES.find(x => x.id === mObj.veg1)?.defaultGrams || 0);
+      const v2g = mObj.veg2Grams !== undefined ? mObj.veg2Grams : (VEGGIES.find(x => x.id === mObj.veg2)?.defaultGrams || 0);
+      const v1 = calcVegItem(mObj.veg1, v1g);
+      const v2 = calcVegItem(mObj.veg2, v2g);
       const oilCucchiai = parseFloat(mObj.oil) || 0;
       const oilKcal = oilCucchiai * 90;
       const oilFat = oilCucchiai * 10;
@@ -1089,15 +1284,82 @@
         kcal: mainKcal + v1.kcal + v2.kcal + oilKcal,
         carbs: mainCarbs + v1.carbs + v2.carbs,
         prot: mainProt + v1.prot + v2.prot,
-        fat: mainFat + v1.fat + v2.fat + oilFat
+        fat: mainFat + v1.fat + v2.fat + oilFat,
+        mainKcal, mainCarbs, mainProt, mainFat, mainLabel,
+        v1, v2, oilCucchiai, oilKcal, oilFat
       };
+    }
+
+    function buildCoachAdvice({ netKcal, totalCarbs, totalProt, totalFat, drinkKcal, wineCount, day, lTot, dTot }) {
+      const items = [];
+
+      const carbContributors = [];
+      SNACKS.forEach(s => {
+        if (day.snacks && day.snacks[s.id] && s.carbs > 0) carbContributors.push({ label: s.name, g: s.carbs });
+      });
+      if (lTot.carbs > 0) {
+        if (lTot.mainCarbs > 0 && lTot.mainLabel) carbContributors.push({ label: lTot.mainLabel, g: lTot.mainCarbs });
+        if (lTot.v1.carbs > 0) carbContributors.push({ label: lTot.v1.name, g: lTot.v1.carbs });
+        if (lTot.v2.carbs > 0) carbContributors.push({ label: lTot.v2.name, g: lTot.v2.carbs });
+      }
+      if (dTot.carbs > 0) {
+        if (dTot.mainCarbs > 0 && dTot.mainLabel) carbContributors.push({ label: dTot.mainLabel, g: dTot.mainCarbs });
+        if (dTot.v1.carbs > 0) carbContributors.push({ label: dTot.v1.name, g: dTot.v1.carbs });
+        if (dTot.v2.carbs > 0) carbContributors.push({ label: dTot.v2.name, g: dTot.v2.carbs });
+      }
+      DRINKS.forEach(dr => {
+        const q = (day.drinks && day.drinks[dr.id]) || 0;
+        if (q > 0 && dr.carbs > 0) carbContributors.push({ label: `${q}× ${dr.name}`, g: +(q * dr.carbs).toFixed(1) });
+      });
+      (day.extras || []).forEach(ex => {
+        if ((ex.carbs || 0) > 0) carbContributors.push({ label: ex.name, g: ex.carbs });
+      });
+      carbContributors.sort((a, b) => b.g - a.g);
+      const topCarbs = carbContributors.slice(0, 3).map(x => `${x.label} (${(+x.g).toFixed(1)}g)`).join(', ');
+
+      if (totalCarbs > 25) {
+        items.push(`<span class="coach-tag-alert">Carboidrati sopra soglia (${totalCarbs}g / 25g):</span> arrivano soprattutto da ${topCarbs || 'vari extra'}. Per rientrare, riduci i grammi delle verdure più dolci o passa a valerianella, rucola o finocchi, oppure taglia un bicchiere di vino.`);
+      } else if (totalCarbs >= 20) {
+        items.push(`<span class="coach-tag-ok">Carboidrati sul filo (${totalCarbs}g / 25g):</span> sei dentro, ma con poco margine${topCarbs ? ` (voci principali: ${topCarbs})` : ''}. Evita altri extra glucidici oggi.`);
+      } else {
+        items.push(`<span class="coach-tag-ok">Carboidrati ben gestiti (${totalCarbs}g / 25g):</span> ottimo margine per restare in chetosi.`);
+      }
+
+      if (totalProt < 65) {
+        items.push(`<span class="coach-tag-alert">Proteine basse (${totalProt}g):</span> rischi poca sazietà e perdita di massa magra. Aggiungi una fonte proteica magra (es. tartara di manzo, bresaola, fesa di tacchino, tonno al naturale o salmone) senza esagerare con l'olio.`);
+      } else if (totalProt <= 115) {
+        items.push(`<span class="coach-tag-ok">Proteine in buona fascia (${totalProt}g):</span> supporto solido per sazietà e tono muscolare.`);
+      } else {
+        items.push(`<strong>Proteine alte (${totalProt}g):</strong> controlla solo che non facciano salire troppo le calorie totali della giornata.`);
+      }
+
+      const totalOil = (lTot.oilCucchiai || 0) + (dTot.oilCucchiai || 0);
+      if (totalFat > 85 || wineCount > 6) {
+        const fatHints = [];
+        if (wineCount > 6) fatHints.push(`${wineCount} tagli di vino (${drinkKcal} kcal liquide)`);
+        if (totalOil >= 1.5) fatHints.push(`${totalOil} cucchiai di olio EVO`);
+        if (totalFat > 85) fatHints.push(`${totalFat}g di grassi alimentari`);
+        items.push(`<span class="coach-tag-alert">Occhio a grassi e/o alcol:</span> il peso extra viene da ${fatHints.join(' + ') || 'porzioni ricche'}. Nei giorni con vino preferisci carni/pesci magri e riduci olio, formaggi grassi o mandorle.`);
+      } else {
+        items.push(`<span class="coach-tag-ok">Grassi e liquidi bilanciati (${totalFat}g grassi • ${drinkKcal} kcal bevande):</span> buon equilibrio complessivo.`);
+      }
+
+      if (netKcal > 1550) {
+        const diff = netKcal - 1450;
+        items.push(`<span class="coach-tag-alert">Sopra il target di 1450 kcal (+${diff} kcal nette):</span> per riassorbire l'eccesso nei prossimi giorni tieni il piatto principale più magro, limita i condimenti extra o aggiungi movimento/scheda a casa.`);
+      } else if (netKcal < 1150 && netKcal > 0) {
+        items.push(`<strong>Calorie nette un po' basse (${netKcal} kcal):</strong> non scendere troppo sotto soglia se hai fame o ti alleni; assicurati di aver coperto proteine e micronutrienti.`);
+      } else if (netKcal > 0) {
+        items.push(`<span class="coach-tag-ok">Bilancio calorico centrato (${netKcal} kcal nette su 1450):</span> giornata ben calibrata.`);
+      }
+
+      return items;
     }
 
     function render() {
       const day = getDayData(currentDayKey);
       document.getElementById('currentDate').value = currentDayKey;
 
-      // Snacks
       const snackGrid = document.getElementById('snackGrid');
       let snackCount = 0, snackKcal = 0, snackCarbs = 0, snackProt = 0, snackFat = 0;
       snackGrid.innerHTML = SNACKS.map(s => {
@@ -1121,21 +1383,33 @@
       }).join('');
       document.getElementById('snackBadge').textContent = `${snackCount} selezionati`;
 
-      // Meals
       ['lunch', 'dinner'].forEach(type => {
         const m = day[type] || defaultMeal();
         document.getElementById(type + 'Main').value = m.main || 'none';
-        document.getElementById(type + 'CustomFood').value = m.customFood || 'salmone_aff';
+        document.getElementById(type + 'CustomFood').value = m.customFood || 'tartara';
         document.getElementById(type + 'CustomGrams').value = m.customGrams !== undefined ? m.customGrams : 150;
         document.getElementById(type + 'Veg1').value = m.veg1 || 'none';
         document.getElementById(type + 'Veg2').value = m.veg2 || 'none';
         document.getElementById(type + 'Oil').value = m.oil !== undefined ? String(m.oil) : '0';
 
+        const v1Obj = VEGGIES.find(x => x.id === (m.veg1 || 'none')) || VEGGIES[0];
+        const v2Obj = VEGGIES.find(x => x.id === (m.veg2 || 'none')) || VEGGIES[0];
+        const v1gVal = m.veg1Grams !== undefined ? m.veg1Grams : v1Obj.defaultGrams;
+        const v2gVal = m.veg2Grams !== undefined ? m.veg2Grams : v2Obj.defaultGrams;
+
+        document.getElementById(type + 'Veg1Grams').value = v1gVal;
+        document.getElementById(type + 'Veg2Grams').value = v2gVal;
+
+        const v1Calc = calcVegItem(m.veg1, v1gVal);
+        const v2Calc = calcVegItem(m.veg2, v2gVal);
+        document.getElementById(type + 'Veg1Stat').textContent = `${Math.round(v1Calc.kcal)} kcal • ${v1Calc.carbs.toFixed(1)}g carb`;
+        document.getElementById(type + 'Veg2Stat').textContent = `${Math.round(v2Calc.kcal)} kcal • ${v2Calc.carbs.toFixed(1)}g carb`;
+
         const box = document.getElementById(type + 'CustomBox');
         const prevEl = document.getElementById(type + 'CustomPreview');
         if (m.main === 'custom_weight') {
           box.classList.remove('hidden');
-          const f = FOODS_PER_100G.find(x => x.id === (m.customFood || 'salmone_aff')) || FOODS_PER_100G[0];
+          const f = FOODS_PER_100G.find(x => x.id === (m.customFood || 'tartara')) || FOODS_PER_100G[0];
           const g = Math.max(0, parseFloat(m.customGrams) || 0);
           const factor = g / 100;
           prevEl.textContent = `Stima porzione (${g}g): ${Math.round(f.kcal * factor)} kcal • ${(f.prot * factor).toFixed(1)}g pro • ${(f.fat * factor).toFixed(1)}g gra • ${(f.carbs * factor).toFixed(1)}g carb`;
@@ -1144,13 +1418,13 @@
         }
       });
 
-      const lTot = calcMealTotals(day.lunch);
-      const dTot = calcMealTotals(day.dinner);
+      const lTot = calcMealBreakdown(day.lunch);
+      const dTot = calcMealBreakdown(day.dinner);
       document.getElementById('lunchBadge').textContent = `${Math.round(lTot.kcal)} kcal`;
       document.getElementById('dinnerBadge').textContent = `${Math.round(dTot.kcal)} kcal`;
 
-      // Drinks
       let drinkKcal = 0, drinkCarbs = 0;
+      const wineCount = (day.drinks && day.drinks['taglio_vino']) || 0;
       document.getElementById('drinkList').innerHTML = DRINKS.map(d => {
         const qty = (day.drinks && day.drinks[d.id]) || 0;
         drinkKcal += qty * d.kcal;
@@ -1170,7 +1444,6 @@
         `;
       }).join('');
 
-      // Extras
       let extraKcal = 0, extraCarbs = 0, extraProt = 0, extraFat = 0;
       (day.extras || []).forEach(ex => {
         extraKcal += ex.kcal || 0;
@@ -1180,13 +1453,12 @@
       });
       document.getElementById('extraList').innerHTML = (day.extras || []).map((ex, i) => `
         <div class="extra-item">
-          <span><strong>${ex.name}</strong> — ${ex.kcal} kcal (${ex.prot}g pro • ${ex.carbs}g carb)</span>
+          <span><strong>${ex.name}</strong> — ${ex.kcal} kcal (${ex.prot}g pro • ${ex.fat}g gra • ${ex.carbs}g carb)</span>
           <button onclick="removeExtra(${i})">✕</button>
         </div>
       `).join('');
       document.getElementById('extraBadge').textContent = `${(day.extras || []).length} voci`;
 
-      // Workout
       const hwTile = document.getElementById('tile-homeWorkout');
       const hwChk = document.getElementById('chk-homeWorkout');
       if (day.homeWorkout) {
@@ -1202,7 +1474,6 @@
       const totalBurn = (day.homeWorkout ? 145 : 0) + (day.customBurn || 0);
       document.getElementById('workoutBadge').textContent = `-${totalBurn} kcal`;
 
-      // Totals & Macros
       const totalProt = Math.round(snackProt + lTot.prot + dTot.prot + extraProt);
       const totalFat = Math.round(snackFat + lTot.fat + dTot.fat + extraFat);
       const totalCarbs = +(snackCarbs + lTot.carbs + dTot.carbs + drinkCarbs + extraCarbs).toFixed(1);
@@ -1214,7 +1485,6 @@
       document.getElementById('totProt').textContent = `${totalProt}g`;
       document.getElementById('totFat').textContent = `${totalFat}g`;
 
-      // End-of-day diagram
       const protKcal = totalProt * 4;
       const fatKcal = totalFat * 9;
       document.getElementById('chartProtLabel').textContent = `${totalProt}g (${protKcal} kcal)`;
@@ -1243,6 +1513,107 @@
         document.getElementById('targetStatus').textContent = 'In linea';
         document.getElementById('targetStatus').classList.remove('warn');
       }
+
+      const adviceList = buildCoachAdvice({
+        netKcal, totalCarbs, totalProt, totalFat, drinkKcal, wineCount, day, lTot, dTot
+      });
+      document.getElementById('coachList').innerHTML = adviceList.map(line => `<li>${line}</li>`).join('');
+    }
+
+    function parseQtyFromText(raw) {
+      const text = raw.toLowerCase().trim();
+      const gMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(?:g|gr|grammi|ml)/);
+      if (gMatch) {
+        return { mode: 'grams', value: parseFloat(gMatch[1].replace(',', '.')) };
+      }
+      const numMatch = text.match(/^(\d+(?:[.,]\d+)?)/);
+      if (numMatch) {
+        return { mode: 'units', value: parseFloat(numMatch[1].replace(',', '.')) };
+      }
+      for (const [w, val] of Object.entries(WORD_NUMS)) {
+        const re = new RegExp(`(?:^|\s)${w}(?:\s|$)`);
+        if (re.test(text)) {
+          return { mode: 'units', value: val };
+        }
+      }
+      return { mode: 'units', value: 1 };
+    }
+
+    function lookupFreeFood() {
+      const raw = document.getElementById('freeFoodInput').value.trim();
+      if (!raw) return;
+      const lower = raw.toLowerCase();
+      const qty = parseQtyFromText(lower);
+
+      // Ordina per lunghezza chiave così "mela fuji" vince su "mela" e "banana chiquita" su "banana"
+      let matched = null;
+      let bestLen = 0;
+      for (const item of FREE_FOOD_DB) {
+        for (const k of item.keys) {
+          if (lower.includes(k) && k.length > bestLen) {
+            matched = item;
+            bestLen = k.length;
+          }
+        }
+      }
+
+      const grams = qty.mode === 'grams' ? qty.value : (matched ? matched.unitGrams * qty.value : 100);
+      const kcal100 = matched ? matched.kcal100 : 200;
+      const carbs100 = matched ? matched.carbs100 : 15;
+      const prot100 = matched ? matched.prot100 : 10;
+      const fat100 = matched ? matched.fat100 : 10;
+
+      const factor = grams / 100;
+      const estKcal = Math.round(kcal100 * factor);
+      const estCarbs = +(carbs100 * factor).toFixed(1);
+      const estProt = +(prot100 * factor).toFixed(1);
+      const estFat = +(fat100 * factor).toFixed(1);
+      const estGrams = Math.round(grams);
+
+      pendingFreeFood = {
+        name: `${raw} (~${estGrams}g)`
+      };
+
+      document.getElementById('freeFoodResult').classList.remove('hidden');
+      document.getElementById('freeManualEditBox').classList.add('hidden');
+      document.getElementById('freeFoodTitle').innerHTML = matched
+        ? `Stima per "${raw}" <span class="est-pill">${matched.label}</span>`
+        : `Voce generica "${raw}" <span class="est-pill">Stima ~100g</span>`;
+      document.getElementById('freeFoodSummary').innerHTML =
+        `Peso stimato: <strong>${estGrams}g</strong> • <strong>${estKcal} kcal</strong> • ` +
+        `Carb: <strong>${estCarbs}g</strong> • Pro: <strong>${estProt}g</strong> • Grassi: <strong>${estFat}g</strong>`;
+
+      document.getElementById('freeKcalVal').value = estKcal;
+      document.getElementById('freeCarbsVal').value = estCarbs;
+      document.getElementById('freeProtVal').value = estProt;
+      document.getElementById('freeFatVal').value = estFat;
+    }
+
+    function toggleManualFreeEdit() {
+      document.getElementById('freeManualEditBox').classList.toggle('hidden');
+    }
+
+    function confirmFreeFood() {
+      if (!pendingFreeFood) return;
+      const kcal = Math.max(0, parseFloat(document.getElementById('freeKcalVal').value) || 0);
+      const carbs = Math.max(0, parseFloat(document.getElementById('freeCarbsVal').value) || 0);
+      const prot = Math.max(0, parseFloat(document.getElementById('freeProtVal').value) || 0);
+      const fat = Math.max(0, parseFloat(document.getElementById('freeFatVal').value) || 0);
+
+      updateDayData(day => {
+        day.extras.push({
+          name: pendingFreeFood.name,
+          kcal: Math.round(kcal),
+          carbs: +carbs.toFixed(1),
+          prot: +prot.toFixed(1),
+          fat: +fat.toFixed(1),
+          sourceType: 'free'
+        });
+      });
+
+      pendingFreeFood = null;
+      document.getElementById('freeFoodInput').value = '';
+      document.getElementById('freeFoodResult').classList.add('hidden');
     }
 
     function changeDay(delta) {
@@ -1285,8 +1656,8 @@
         const d = db[k];
         let kTot = 0, cTot = 0, pTot = 0;
         SNACKS.forEach(s => { if (d.snacks && d.snacks[s.id]) { kTot += s.kcal; cTot += s.carbs; pTot += s.prot; } });
-        const l = calcMealTotals(d.lunch || {});
-        const dn = calcMealTotals(d.dinner || {});
+        const l = calcMealBreakdown(d.lunch || {});
+        const dn = calcMealBreakdown(d.dinner || {});
         kTot += l.kcal + dn.kcal;
         cTot += l.carbs + dn.carbs;
         pTot += l.prot + dn.prot;
@@ -1317,123 +1688,6 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-    }
-
-
-    // Dizionario smart per ricerca libera a testo (porzioni tipiche o per 100g)
-    const FREE_FOOD_DB = [
-      { keys: ['mela', 'mele'], unitGrams: 180, kcal100: 52, carbs100: 12.8, prot100: 0.3, fat100: 0.2, label: 'Mela media (~180g)' },
-      { keys: ['banana', 'banane'], unitGrams: 120, kcal100: 89, carbs100: 20.5, prot100: 1.1, fat100: 0.3, label: 'Banana media (~120g)' },
-      { keys: ['pera', 'pere'], unitGrams: 170, kcal100: 57, carbs100: 12.5, prot100: 0.4, fat100: 0.1, label: 'Pera media (~170g)' },
-      { keys: ['arancia', 'arance'], unitGrams: 160, kcal100: 47, carbs100: 9.5, prot0: 0.9, fat100: 0.1, label: 'Arancia media (~160g)' },
-      { keys: ['fragola', 'fragole'], unitGrams: 150, kcal100: 32, carbs100: 5.3, prot100: 0.7, fat100: 0.3, label: 'Porzione fragole (~150g)' },
-      { keys: ['pane', 'fetta di pane', 'fette di pane'], unitGrams: 40, kcal100: 270, carbs100: 52, prot100: 8.5, fat100: 1.5, label: 'Fetta di pane (~40g)' },
-      { keys: ['pasta', 'spaghetti', 'penne', 'fusilli'], unitGrams: 100, kcal100: 355, carbs100: 71, prot100: 12, fat100: 1.5, label: 'Pasta secca (~100g)' },
-      { keys: ['riso'], unitGrams: 100, kcal100: 360, carbs100: 79, prot100: 7, fat100: 0.6, label: 'Riso crudo (~100g)' },
-      { keys: ['pizza', 'trancio di pizza', 'fetta di pizza'], unitGrams: 180, kcal100: 265, carbs100: 33, prot100: 10, fat100: 10, label: 'Trancio di pizza (~180g)' },
-      { keys: ['brioche', 'cornetto', 'brioches', 'cornetti'], unitGrams: 65, kcal100: 410, carbs100: 46, prot100: 7.5, fat100: 21, label: 'Brioche / Cornetto (~65g)' },
-      { keys: ['biscotto', 'biscotti'], unitGrams: 15, kcal100: 450, carbs100: 68, prot100: 7, fat100: 16, label: 'Biscotto (~15g)' },
-      { keys: ['gelato', 'coppetta', 'cono'], unitGrams: 120, kcal100: 210, carbs100: 24, prot100: 3.5, fat100: 11, label: 'Porzione gelato (~120g)' },
-      { keys: ['patatine', 'chips'], unitGrams: 50, kcal100: 535, carbs100: 51, prot100: 6, fat100: 34, label: 'Porzione patatine (~50g)' },
-      { keys: ['cioccolato', 'cioccolata', 'tavoletta'], unitGrams: 30, kcal100: 545, carbs100: 55, prot100: 7, fat100: 32, label: 'Porzione cioccolato (~30g)' },
-      { keys: ['birra', 'birre'], unitGrams: 330, kcal100: 43, carbs100: 3.6, prot100: 0.4, fat100: 0, label: 'Birra lattina/bottiglia (330ml)' },
-      { keys: ['frico'], unitGrams: 150, kcal100: 480, carbs100: 14, prot100: 16, fat100: 40, label: 'Porzione frico (~150g)' },
-      { keys: ['tartara'], unitGrams: 150, kcal100: 135, carbs100: 0, prot100: 21, fat100: 5.5, label: 'Tartara di manzo magra (~150g)' }
-    ];
-
-    const WORD_NUMS = {
-      'un': 1, 'uno': 1, 'una': 1, "un'": 1,
-      'due': 2, 'tre': 3, 'quattro': 4, 'cinque': 5,
-      'sei': 6, 'sette': 7, 'otto': 8, 'nove': 9, 'dieci': 10,
-      'mezzo': 0.5, 'mezza': 0.5, 'un paio': 2
-    };
-
-    let pendingFreeFood = null;
-
-    function parseQtyFromText(raw) {
-      const text = raw.toLowerCase().trim();
-      // Check explicit grams e.g. "250g" or "250 g"
-      const gMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(?:g|gr|grammi|ml)/);
-      if (gMatch) {
-        return { mode: 'grams', value: parseFloat(gMatch[1].replace(',', '.')) };
-      }
-      // Check leading number
-      const numMatch = text.match(/^(\d+(?:[.,]\d+)?)/);
-      if (numMatch) {
-        return { mode: 'units', value: parseFloat(numMatch[1].replace(',', '.')) };
-      }
-      // Check Italian number words
-      for (const [w, val] of Object.entries(WORD_NUMS)) {
-        const re = new RegExp(`(?:^|\s)${w}(?:\s|$)`);
-        if (re.test(text)) {
-          return { mode: 'units', value: val };
-        }
-      }
-      return { mode: 'units', value: 1 };
-    }
-
-    function lookupFreeFood() {
-      const raw = document.getElementById('freeFoodInput').value.trim();
-      if (!raw) return;
-      const lower = raw.toLowerCase();
-      const qty = parseQtyFromText(lower);
-
-      let matched = null;
-      for (const item of FREE_FOOD_DB) {
-        if (item.keys.some(k => lower.includes(k))) {
-          matched = item;
-          break;
-        }
-      }
-
-      let grams = qty.mode === 'grams' ? qty.value : (matched ? matched.unitGrams * qty.value : 100);
-      let kcal100 = matched ? matched.kcal100 : 200;
-      let carbs100 = matched ? matched.carbs100 : 15;
-      let prot100 = matched ? matched.prot100 : 10;
-      let fat100 = matched ? matched.fat100 : 10;
-
-      const factor = grams / 100;
-      const estKcal = Math.round(kcal100 * factor);
-      const estCarbs = +(carbs100 * factor).toFixed(1);
-      const estProt = +(prot100 * factor).toFixed(1);
-      const estFat = +(fat100 * factor).toFixed(1);
-
-      pendingFreeFood = {
-        name: `${raw} (${Math.round(grams)}g stimati)`
-      };
-
-      document.getElementById('freeFoodResult').classList.remove('hidden');
-      document.getElementById('freeFoodTitle').textContent = matched
-        ? `Stima per "${raw}" → ${matched.label}`
-        : `Voce non a catalogo per "${raw}" → stima base modificabile`;
-      document.getElementById('freeFoodNote').textContent =
-        'Puoi aggiustare a mano i valori qui sotto prima di aggiungerli al totale giornaliero.';
-      document.getElementById('freeKcalVal').value = estKcal;
-      document.getElementById('freeCarbsVal').value = estCarbs;
-      document.getElementById('freeProtVal').value = estProt;
-      document.getElementById('freeFatVal').value = estFat;
-    }
-
-    function confirmFreeFood() {
-      if (!pendingFreeFood) return;
-      const kcal = Math.max(0, parseFloat(document.getElementById('freeKcalVal').value) || 0);
-      const carbs = Math.max(0, parseFloat(document.getElementById('freeCarbsVal').value) || 0);
-      const prot = Math.max(0, parseFloat(document.getElementById('freeProtVal').value) || 0);
-      const fat = Math.max(0, parseFloat(document.getElementById('freeFatVal').value) || 0);
-
-      updateDayData(day => {
-        day.extras.push({
-          name: pendingFreeFood.name,
-          kcal: Math.round(kcal),
-          carbs: +carbs.toFixed(1),
-          prot: +prot.toFixed(1),
-          fat: +fat.toFixed(1)
-        });
-      });
-
-      pendingFreeFood = null;
-      document.getElementById('freeFoodInput').value = '';
-      document.getElementById('freeFoodResult').classList.add('hidden');
     }
 
     populateSelects();
