@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coach-keto-v10';
+const CACHE_NAME = 'coach-keto-v11';
 const ASSETS = [
   './',
   './index.html',

@@ -1,11 +1,11 @@
 {
   "name": "Coach Keto - Albero della Vita",
   "short_name": "Coach Keto",
-  "description": "Tracker chetogenico personalizzato con calcolo al grammo, bevande, suggerimenti dinamici e storico peso e misure.",
+  "description": "Coach chetogenico 1.450 kcal (<25g carb netti) con diario pasti/bevande, suggerimenti e storico peso e misure.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#059669",
+  "background_color": "#f4f6f4",
+  "theme_color": "#2d6a4f",
   "orientation": "portrait",
   "icons": [
     {
