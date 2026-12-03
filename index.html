@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Coach Keto v13 - Albero della Vita</title>
+  <title>Coach Keto v14 - Albero della Vita</title>
   <meta name="theme-color" content="#059669" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -24,7 +24,7 @@
       --purple: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 86px; line-height: 1.4; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 88px; line-height: 1.4; }
     header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
       padding: 12px 16px;
@@ -48,7 +48,7 @@
       border-radius: 8px;
       font-size: 0.8rem;
     }
-    .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 700px; margin: 0 auto; padding: 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -65,6 +65,7 @@
       align-items: center;
       color: #e2e8f0;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .badge {
       font-size: 0.7rem;
@@ -77,7 +78,6 @@
     .badge-warn { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
     .badge-gold { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
 
-    /* Bilancio & Grafico */
     .top-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
     @media (max-width: 560px) { .top-overview { grid-template-columns: 1fr; } }
     .macro-bars { display: flex; flex-direction: column; gap: 8px; }
@@ -106,7 +106,6 @@
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
 
-    /* Analisi & Riequilibrio */
     .analysis-box {
       background: #0f172a;
       border: 1px solid var(--border);
@@ -114,12 +113,11 @@
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.82rem;
-      margin-bottom: 8px;
+      margin-top: 10px;
     }
     .analysis-box p { margin-bottom: 5px; color: #e2e8f0; }
     .analysis-box p:last-child { margin-bottom: 0; }
 
-    /* Sezioni dedicate Pranzo / Cena / Spuntini / Libere */
     .meal-section {
       background: #0f172a;
       border: 1px solid var(--border);
@@ -153,7 +151,6 @@
     .log-item:last-child { margin-bottom: 0; }
     .log-actions { display: flex; gap: 5px; flex-shrink: 0; }
 
-    /* Form & bottoni */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 3px; }
@@ -180,6 +177,7 @@
     button:active { transform: scale(0.98); }
     .btn-secondary { background: var(--card-2); border: 1px solid var(--border); }
     .btn-gold { background: #b45309; }
+    .btn-blue { background: #0369a1; }
     .btn-danger { background: #991b1b; padding: 5px 8px; font-size: 0.75rem; }
     .btn-small { padding: 5px 9px; font-size: 0.75rem; }
 
@@ -207,6 +205,33 @@
     .coach-option ul { margin-left: 16px; font-size: 0.8rem; color: #e2e8f0; margin-bottom: 6px; }
     .coach-meta { font-size: 0.74rem; color: var(--gold); font-weight: 600; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
+    .history-day-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .history-day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .history-note {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .history-macros {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
     .measure-card {
       background: #0f172a;
       border: 1px solid var(--border);
@@ -228,7 +253,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 6px 4px;
+      padding: 6px 2px;
       z-index: 30;
     }
     .nav-btn {
@@ -237,13 +262,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 0.68rem;
-      padding: 4px 4px;
+      font-size: 0.65rem;
+      padding: 4px 2px;
       border-radius: 8px;
       flex: 1;
     }
     .nav-btn.active { color: var(--accent); background: rgba(16, 185, 129, 0.12); }
-    .nav-btn span.ico { font-size: 1.1rem; margin-bottom: 2px; }
+    .nav-btn span.ico { font-size: 1.05rem; margin-bottom: 2px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
@@ -264,7 +289,7 @@
   <div class="brand">
     <img src="icon.png" alt="Albero della Vita" />
     <div>
-      <h1>Coach Keto <span style="font-size:0.7rem;color:#6ee7b7;">v13</span></h1>
+      <h1>Coach Keto <span style="font-size:0.7rem;color:#6ee7b7;">v14</span></h1>
       <small>1.450 kcal • &lt;25g C • 85–100g P • 95–110g G</small>
     </div>
   </div>
@@ -313,18 +338,18 @@
       </div>
     </div>
 
-    <div class="analysis-box" style="margin-top:10px;">
+    <div class="analysis-box">
       <p id="analysisLine1"><strong>Analisi giornata:</strong> in attesa di inserimenti.</p>
       <p id="analysisLine2"><strong>Riequilibrio & resto giornata:</strong> inserisci pasti o bevande per calibrare il resto della giornata.</p>
     </div>
   </div>
 
-  <!-- TAB 1: PASTI PER SEZIONI (PRANZO, CENA, SPUNTINI, SEZIONI LIBERE) -->
+  <!-- TAB 1: PASTI + SALVA GIORNATA -->
   <div id="tab-pasti" class="tab-panel active">
     <div class="card">
       <div class="card-title">
         <span>Aggiungi Voce / Crea Sezione Libera</span>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn-secondary btn-small" onclick="openCustomFoodModal()">+ Nuovo cibo</button>
           <button class="btn-gold btn-small" onclick="addCustomSection()">+ Sezione libera</button>
         </div>
@@ -356,11 +381,26 @@
       </div>
     </div>
 
-    <!-- Contenitore dinamico delle sezioni: Pranzo, Cena, Spuntini + Sezioni libere -->
     <div id="sectionsContainer"></div>
+
+    <!-- SALVA GIORNATA -->
+    <div class="card">
+      <div class="card-title">
+        <span>Salva Giornata nello Storico</span>
+        <span class="badge badge-gold" id="savedDayBadge">Non salvata</span>
+      </div>
+      <div style="margin-bottom:8px;">
+        <label>Nota della giornata (opzionale)</label>
+        <input type="text" id="dayNoteInput" placeholder="es. Giornata ok, 1 taglio vino, allenamento pesi..." />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-blue" style="flex:1;" onclick="saveDayToHistory()">💾 Salva giornata nello storico</button>
+        <button class="btn-secondary" onclick="switchTab('storico', document.querySelectorAll('.nav-btn')[2])">Apri Storico</button>
+      </div>
+    </div>
   </div>
 
-  <!-- TAB 2: COACH & SUGGERIMENTI GIORNATA -->
+  <!-- TAB 2: SUGGERIMENTI GIORNATA -->
   <div id="tab-coach" class="tab-panel">
     <div class="card">
       <div class="card-title">
@@ -389,7 +429,21 @@
     <div id="coachSuggestionsList"></div>
   </div>
 
-  <!-- TAB 3: PESO E MISURE -->
+  <!-- TAB 3: STORICO GIORNATE SALVATE -->
+  <div id="tab-storico" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Storico Giornate Salvate</span>
+        <span class="badge" id="historyCountBadge">0 giornate</span>
+      </div>
+      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">
+        Qui trovi le giornate che hai salvato: puoi ricaricarle in qualsiasi momento nella data selezionata, modificarle o eliminarle.
+      </p>
+      <div id="savedDaysList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: PESO E MISURE -->
   <div id="tab-misure" class="tab-panel">
     <div class="card">
       <div class="card-title">
@@ -428,7 +482,7 @@
     </div>
   </div>
 
-  <!-- TAB 4: BACKUP & TARGET -->
+  <!-- TAB 5: BACKUP & TARGET -->
   <div id="tab-extra" class="tab-panel">
     <div class="card">
       <div class="card-title"><span>Target Giornaliero</span></div>
@@ -517,6 +571,7 @@
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="switchTab('pasti', this)"><span class="ico">🍽️</span>Pasti</button>
   <button class="nav-btn" onclick="switchTab('coach', this)"><span class="ico">🌿</span>Suggerimenti</button>
+  <button class="nav-btn" onclick="switchTab('storico', this)"><span class="ico">📚</span>Storico</button>
   <button class="nav-btn" onclick="switchTab('misure', this)"><span class="ico">📏</span>Misure</button>
   <button class="nav-btn" onclick="switchTab('extra', this)"><span class="ico">⚙️</span>Backup</button>
 </nav>
@@ -552,6 +607,7 @@ let state = {
   foods: [],
   customSections: ['Bevande / Extra'],
   logs: {},
+  savedDays: [],
   measurements: []
 };
 
@@ -562,7 +618,7 @@ function todayStr() {
 }
 
 function loadState() {
-  const saved = localStorage.getItem('coach_keto_v13_state');
+  const saved = localStorage.getItem('coach_keto_v14_state') || localStorage.getItem('coach_keto_v13_state');
   if (saved) {
     try { state = { ...state, ...JSON.parse(saved) }; } catch (e) {}
   }
@@ -573,10 +629,11 @@ function loadState() {
     });
   }
   if (!Array.isArray(state.customSections)) state.customSections = ['Bevande / Extra'];
+  if (!Array.isArray(state.savedDays)) state.savedDays = [];
 }
 
 function saveState() {
-  localStorage.setItem('coach_keto_v13_state', JSON.stringify(state));
+  localStorage.setItem('coach_keto_v14_state', JSON.stringify(state));
 }
 
 function allSections() {
@@ -587,7 +644,10 @@ function init() {
   loadState();
   const dInput = document.getElementById('currentDate');
   dInput.value = todayStr();
-  dInput.addEventListener('change', renderAll);
+  dInput.addEventListener('change', () => {
+    syncDayNoteInput();
+    renderAll();
+  });
   document.getElementById('mDate').value = todayStr();
 
   document.getElementById('cfgKcal').value = state.settings.kcal;
@@ -597,8 +657,15 @@ function init() {
 
   populateSectionSelects();
   populateFoodSelect();
+  syncDayNoteInput();
   renderAll();
   renderCoachSuggestions();
+}
+
+function syncDayNoteInput() {
+  const date = document.getElementById('currentDate').value || todayStr();
+  const snap = state.savedDays.find(d => d.date === date);
+  document.getElementById('dayNoteInput').value = snap ? (snap.note || '') : '';
 }
 
 function populateSectionSelects() {
@@ -821,6 +888,81 @@ function copyYesterday() {
   renderAll();
 }
 
+function saveDayToHistory() {
+  const date = document.getElementById('currentDate').value || todayStr();
+  const entries = JSON.parse(JSON.stringify(state.logs[date] || []));
+  const tot = getDailyTotals(date);
+  const note = document.getElementById('dayNoteInput').value.trim();
+
+  const record = {
+    id: 'day_' + date,
+    date,
+    savedAt: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+    note,
+    kcal: Math.round(tot.kcal),
+    carb: +tot.carb.toFixed(1),
+    prot: +tot.prot.toFixed(1),
+    fat: +tot.fat.toFixed(1),
+    itemsCount: entries.length,
+    entries
+  };
+
+  state.savedDays = state.savedDays.filter(d => d.date !== date);
+  state.savedDays.unshift(record);
+  state.savedDays.sort((a, b) => b.date.localeCompare(a.date));
+  saveState();
+  renderAll();
+  alert(`Giornata ${date} salvata nello storico!`);
+}
+
+function loadSavedDayIntoCurrentDate(dateKey) {
+  const rec = state.savedDays.find(d => d.date === dateKey);
+  if (!rec) return;
+  document.getElementById('currentDate').value = rec.date;
+  state.logs[rec.date] = JSON.parse(JSON.stringify(rec.entries || []));
+  document.getElementById('dayNoteInput').value = rec.note || '';
+  saveState();
+  renderAll();
+  renderCoachSuggestions();
+  switchTab('pasti', document.querySelectorAll('.nav-btn')[0]);
+}
+
+function deleteSavedDay(dateKey) {
+  if (!confirm(`Eliminare la giornata ${dateKey} dallo storico?`)) return;
+  state.savedDays = state.savedDays.filter(d => d.date !== dateKey);
+  saveState();
+  renderAll();
+}
+
+function renderSavedDaysHistory() {
+  const list = state.savedDays || [];
+  document.getElementById('historyCountBadge').textContent = `${list.length} giornate`;
+  const box = document.getElementById('savedDaysList');
+
+  if (!list.length) {
+    box.innerHTML = '<div style="font-size:0.8rem; color:var(--muted); text-align:center; padding:10px;">Nessuna giornata salvata nello storico. Usa "Salva giornata nello storico" nella scheda Pasti.</div>';
+    return;
+  }
+
+  box.innerHTML = list.map(d => `
+    <div class="history-day-card">
+      <div class="history-day-head">
+        <div>
+          <strong>📅 ${d.date}</strong> <span class="badge">Salvata alle ${d.savedAt || '--:--'}</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-small" onclick="loadSavedDayIntoCurrentDate('${d.date}')">Carica in Pasti</button>
+          <button class="btn-danger" onclick="deleteSavedDay('${d.date}')">✕</button>
+        </div>
+      </div>
+      <div class="history-macros">
+        <b>${d.kcal} kcal</b> • Carb: <b>${d.carb}g</b> • Prot: <b>${d.prot}g</b> • Grassi: <b>${d.fat}g</b> (${d.itemsCount || 0} voci)
+      </div>
+      ${d.note ? `<div class="history-note">"${d.note}"</div>` : ''}
+    </div>
+  `).join('');
+}
+
 function getDailyTotals(date) {
   const list = state.logs[date] || [];
   return list.reduce((acc, x) => {
@@ -828,10 +970,8 @@ function getDailyTotals(date) {
     acc.carb += x.carb;
     acc.prot += x.prot;
     acc.fat += x.fat;
-    if (x.cat === 'uova' || x.name.toLowerCase().includes('uov')) acc.hasEggs = true;
-    acc.usedFoods.add(x.foodId);
     return acc;
-  }, { kcal: 0, carb: 0, prot: 0, fat: 0, hasEggs: false, usedFoods: new Set() });
+  }, { kcal: 0, carb: 0, prot: 0, fat: 0 });
 }
 
 function drawMacroChart(tot, target) {
@@ -869,7 +1009,6 @@ function drawMacroChart(tot, target) {
     startAngle += angle;
   });
 
-  // Foro ciambella
   ctx.beginPath();
   ctx.arc(cx, cy, rInner, 0, Math.PI * 2);
   ctx.fillStyle = '#0f172a';
@@ -885,11 +1024,9 @@ function drawMacroChart(tot, target) {
   ctx.fillText('kcal', cx, cy + 8);
 }
 
-function renderAnalysis(tot, target, entries) {
+function renderAnalysis(tot, target) {
   const remK = Math.round(target.kcal - tot.kcal);
   const remC = +(target.carb - tot.carb).toFixed(1);
-  const remPMin = Math.max(0, Math.round(target.protMin || 85 - tot.prot));
-  const remPMax = Math.round(100 - tot.prot);
 
   let diag = [];
   if (tot.kcal === 0) {
@@ -954,10 +1091,14 @@ function renderAll() {
     badge.className = 'badge';
   }
 
-  drawMacroChart(tot, s);
-  renderAnalysis(tot, s, entries);
+  const isSaved = state.savedDays.some(d => d.date === date);
+  const savedBadge = document.getElementById('savedDayBadge');
+  savedBadge.textContent = isSaved ? 'Salvata nello storico' : 'Non salvata';
+  savedBadge.className = isSaved ? 'badge' : 'badge badge-gold';
 
-  // Render sezioni Pranzo, Cena, Spuntini + Sezioni libere
+  drawMacroChart(tot, s);
+  renderAnalysis(tot, s);
+
   const secBox = document.getElementById('sectionsContainer');
   const secs = allSections();
 
@@ -994,6 +1135,7 @@ function renderAll() {
     `;
   }).join('');
 
+  renderSavedDaysHistory();
   renderMeasurements();
 }
 
@@ -1117,10 +1259,9 @@ function applyCoachSuggestion(encoded) {
   saveState();
   renderAll();
   renderCoachSuggestions();
-  switchTab('pasti', document.querySelector('.nav-btn'));
+  switchTab('pasti', document.querySelectorAll('.nav-btn')[0]);
 }
 
-// PESO E MISURE
 function saveMeasurement() {
   const date = document.getElementById('mDate').value || todayStr();
   const num = (id) => {
@@ -1246,7 +1387,7 @@ function exportBackup() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `coach-keto-v13-backup-${todayStr()}.json`;
+  a.download = `coach-keto-v14-backup-${todayStr()}.json`;
   a.click();
 }
 
@@ -1260,6 +1401,7 @@ function importBackup(ev) {
       saveState();
       populateSectionSelects();
       populateFoodSelect();
+      syncDayNoteInput();
       renderAll();
       renderCoachSuggestions();
       alert('Backup ripristinato!');
