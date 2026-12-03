@@ -1,20 +1,24 @@
 {
-  "name": "Keto & Blocchi",
-  "short_name": "Keto Blocchi",
-  "start_url": "./",
+  "name": "Coach Keto - Albero della Vita",
+  "short_name": "Coach Keto",
+  "description": "Tracker chetogenico personalizzato con calcolo al grammo, bevande, suggerimenti dinamici e storico peso e misure.",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f6f3ec",
-  "theme_color": "#2f5d46",
+  "background_color": "#0f172a",
+  "theme_color": "#059669",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
